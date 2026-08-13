@@ -1,0 +1,36 @@
+[package]
+name = "afterbattle"
+version = "0.1.0-alpha.1"
+description = "Privacy-first local World of Tanks session coach"
+authors = ["Afterbattle contributors"]
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.88"
+
+[lib]
+name = "afterbattle_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+url = "2"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["time", "sync"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+keyring = { version = "3", features = ["windows-native"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+uuid = { version = "1", features = ["v4"] }
+notify = "8.2"
+sha2 = "0.10"
+json5 = "0.4"
+zip = { version = "4.6.1", default-features = false }
+
+[dev-dependencies]
+tempfile = "3"

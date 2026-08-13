@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-window",
+  "description": "Minimum permissions for the local Afterbattle window.",
+  "windows": ["main"],
+  "permissions": []
+}
