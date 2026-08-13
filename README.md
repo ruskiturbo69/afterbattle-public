@@ -1,6 +1,6 @@
 # Afterbattle
 
-Afterbattle is a local-first Windows desktop analytics application for World of Tanks. It turns locally recorded battle replays into deterministic session, vehicle, and performance reports while keeping raw replay data on the user’s machine.
+Afterbattle is a local-first Windows desktop analytics application for World of Tanks, built to turn raw replay data into deterministic, privacy-conscious performance insights.
 
 | | |
 |---|---|
@@ -27,16 +27,15 @@ Afterbattle treats those questions as a data-contract and product-engineering pr
 
 ## Key features
 
-- Local replay tracking for random battles with bounded parsing and replay deduplication.
-- Automatic session lifecycle, manual session control, tray operation, and inactivity timeout.
-- Partial-to-full replay upgrades without duplicate battles or double-counted sessions.
-- Session, battle, and vehicle history with filters, pagination, coverage, and read-only reports.
-- Deterministic WN8 using versioned local XVM expected values with explicit coverage and N/A semantics.
-- Personal and per-vehicle baselines, performance trends, deterministic session insights, and persistent vehicle challenges.
-- Battle Pace Context with explicit supported scope and an Unknown state for unsupported or incomplete evidence.
-- Attempts & Conversion v2: metric-specific hit-rate and penetration-rate coverage with separate raw facts.
-- Polish and English UI, responsive desktop layouts, onboarding, diagnostics, and anonymous session export.
-- Optional Tomato.gg and user-owned Wargaming integrations; the core tracker does not require an account or cloud service.
+- Local replay parsing and tracking with bounded input handling, partial-to-full upgrades, and deduplication.
+- Local SQLite persistence with automatic sessions, history for sessions/battles/vehicles, and read-only reports.
+- Deterministic WN8, personal and per-vehicle baselines, trends, and session insights with explicit N/A semantics.
+- Versioned, fail-closed contracts that preserve nullable raw facts instead of inventing zero values.
+- Battle Pace Context, persistent vehicle challenges, and Attempts & Conversion v2 with metric-specific coverage.
+- Tauri 2 + Rust + React/TypeScript desktop architecture with Polish/English UI, tray operation, and offline-first behavior.
+- Automated tests, Windows CI, controlled runtime audits, and manual acceptance around real boundary cases.
+
+Optional integrations can extend the local application, but the core tracker works without a cloud backend or user account.
 
 The team-relative results engine is currently an internal, read-only analytics module. It is not exposed as a public API or UI feature yet.
 
@@ -80,7 +79,7 @@ The Rust backend owns path validation, file handles, parsing, credential access,
 
 - Fail-closed versioned contracts for parser, feature, facts, DTO, and UI boundaries.
 - Nullable raw facts instead of false zero values.
-- Separate domain concerns: parsing, persistence, aggregation, presentation, and coaching.
+- Separate domain concerns across parsing, persistence, analytics, and presentation.
 - Read-only deterministic analytics engines with checked arithmetic and stable ordering.
 - Explicit parser provenance and idempotent reprocessing.
 - Transactional, additive migrations with integrity and foreign-key checks.
@@ -121,6 +120,12 @@ specification → implementation → tests → runtime validation
 ```
 
 AI output is not treated as a source of truth; the repository’s contracts, tests, and observed behavior are the authority.
+
+One concrete example is the Attempts & Conversion pipeline: coding agents were used across multiple narrowly scoped implementation passes, while the frozen contract, regression tests, runtime audits, and acceptance criteria remained the source of truth.
+
+## Why this is interesting as an AI engineering project
+
+Afterbattle is intentionally built around an AI-assisted engineering workflow rather than one-off code generation. Development moves from explicit contracts to scoped implementation, automated regression testing, runtime audits, narrow corrections, and human acceptance. This makes the repository a practical example of using coding agents in a real software project while keeping correctness and system behavior independently verifiable.
 
 ## Quality and validation
 
@@ -179,7 +184,7 @@ Afterbattle is local-first:
 - SQLite history is local and uses nullable, versioned facts;
 - credentials are kept in Windows Credential Manager;
 - there is no telemetry, advertising, cloud AI, or developer backend;
-- optional network requests are limited to explicitly enabled integrations and validated expected-value datasets.
+- network access is restricted to the fixed validated expected-value source and integrations explicitly configured by the user.
 
 The application validates approved paths, bounds untrusted files, uses a narrow Tauri capability set, and keeps unsupported or conflicting data out of deterministic analytics.
 
